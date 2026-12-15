@@ -101,10 +101,10 @@
     </header>
 
     <nav>
-        <button class="active" onclick="showTab('mural')">Mural</button>
-        <button onclick="showTab('chat')">Conversas</button>
-        <button onclick="showTab('grupos')">Grupos</button>
-        <button onclick="showTab('perfil')">Perfil</button>
+        <button class="active" onclick="showTab(event, 'mural')">Mural</button>
+        <button onclick="showTab(event, 'chat')">Conversas</button>
+        <button onclick="showTab(event, 'grupos')">Grupos</button>
+        <button onclick="showTab(event, 'perfil')">Perfil</button>
     </nav>
 
     <main>
@@ -143,7 +143,7 @@
                 .catch(err => console.error('Erro ao registrar Service Worker:', err));
         }
 
-        function showTab(tabId) {
+        function showTab(evt, tabId) {
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.classList.remove('active');
             });
@@ -151,7 +151,7 @@
                 btn.classList.remove('active');
             });
             document.getElementById(tabId).classList.add('active');
-            event.currentTarget.classList.add('active');
+            evt.currentTarget.classList.add('active');
         }
     </script>
 </body>
